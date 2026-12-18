@@ -43,8 +43,9 @@ def review_html(preview: dict, status: dict) -> str:
     steps=''.join('<li><b>'+e(s['id'])+' — '+e(s['role'])+'</b> : '+e(s['instruction'])+'</li>' for s in preview['steps'])
     warns=''.join('<li>'+e(w)+'</li>' for w in preview['warnings'])
     tests=''.join('<tr><th scope="row">'+e(k)+'</th><td>'+e('OK' if v.get('ok') else 'À vérifier')+'</td></tr>' for k,v in status['checks'].items())
-    return f'''<!doctype html><html lang="fr-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revue d'intégration des missions — Ekole</title><style>
-    :root{{font:17px/1.55 system-ui, sans-serif;color:#19323f;background:#f2f6f7}} body{{max-width:1000px;margin:0 auto;padding:22px}} article{{background:white;padding:20px;border-radius:14px;margin:16px 0;border:1px solid #d0dde0}} h1,h2{{line-height:1.18}} .tag{{display:inline-block;border-radius:8px;padding:5px 12px;color:#714b20;background:#fff0d0;font-weight:700}} td,th{{border-bottom:1px solid #ddd;padding:8px;text-align:left}} table{{width:100%;border-collapse:collapse}} li{{margin:9px 0}} .note{{color:#445b68}} a{{color:#075d83}} :focus-visible{{outline:3px solid #dc961d}}</style>
+    facet_css=Path(__file__).with_name("facet_review.css").read_text(encoding="utf-8")
+    return f'''<!doctype html><html lang="fr-CA" data-koa-theme="light" data-koa-system="ekole"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revue d'intégration des missions — Ekole</title><style>
+    {facet_css}</style>
     <h1>Ekole — revue de mission (Enseignant)</h1><p class="tag">Simulation sur fichiers · Aucune mission élève activée</p>
     <article><h2>{e(preview['scenario']['title'])}</h2><p>{e(preview['scenario']['fiction'])}</p><p><strong>Rôles :</strong> {', '.join(e(v['name']) for v in preview['roles'])}</p><ol>{steps}</ol></article>
     <article><h2>Points à résoudre</h2><ul>{warns}</ul><p class="note">Les textes des indices privés ne sont pas inclus. Les résultats de ce rapport ne donnent aucune autorisation de divulguer un fragment à un enfant.</p></article>

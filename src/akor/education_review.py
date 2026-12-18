@@ -19,4 +19,4 @@ def review_education_plan(plan: dict, course: dict | None = None) -> dict:
                      "Défis et médiation facultatifs, aucun effet automatique sur les notes, les droits ou l'affectation."])
     return {"format":"akor.education-review/1","review_only":True,"runtime_authority":False,
             "mission_id":plan["mission_id"],"warnings":warnings,"course_id":course["id"] if course else None,
-            "required_review":["consignes","charge des rôles","jointures","cours et preuves","outils et alternative","identités et accès"]}
+            "required_review":["consignes","charge des rôles","jointures","cours et preuves","outils et alternative","ressources publiques et indices privés","identités et accès"]}
