@@ -46,7 +46,7 @@ def review_html(preview: dict, status: dict) -> str:
     facet_css=Path(__file__).with_name("facet_review.css").read_text(encoding="utf-8")
     return f'''<!doctype html><html lang="fr-CA" data-koa-theme="light" data-koa-system="ekole"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revue d'intégration des missions — Ekole</title><style>
     {facet_css}</style>
-    <h1>Ekole — revue de mission (Enseignant)</h1><p class="tag">Simulation sur fichiers · Aucune mission élève activée</p>
+    <h1><a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole (nouvel onglet)" style="color:inherit">Ekole</a> — revue de mission (Enseignant)</h1><p class="tag">Simulation sur fichiers · Aucune mission élève activée</p>
     <article><h2>{e(preview['scenario']['title'])}</h2><p>{e(preview['scenario']['fiction'])}</p><p><strong>Rôles :</strong> {', '.join(e(v['name']) for v in preview['roles'])}</p><ol>{steps}</ol></article>
     <article><h2>Points à résoudre</h2><ul>{warns}</ul><p class="note">Les textes des indices privés ne sont pas inclus. Les résultats de ce rapport ne donnent aucune autorisation de divulguer un fragment à un enfant.</p></article>
     <article><h2>Vérifications des dépôts</h2><table>{tests}</table><p><b>Activation d'une mission réelle :</b> NON AUTORISÉE par ce pont.</p></article>
