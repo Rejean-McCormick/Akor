@@ -49,4 +49,4 @@ In small groups, avoid roles that are purely ceremonial. With a missing partner,
 
 An open, unmoderated social network is **outside scope**. Akor should transmit only the minimum information needed for the learning action.
 
-See [Information Sharing and Joins](Information-Sharing-and-Joins), [Teacher Experience](Teacher-Experience), and [Privacy and Safety](Privacy-and-Safety).
+See [Information Sharing and Joins](Information-Sharing-and-Joins.md), [Teacher Experience](Teacher-Experience.md), and [Privacy and Safety](Privacy-and-Safety.md).

@@ -63,7 +63,7 @@ Akor itself can be deployed as a service, a library of server-side adapters, or 
 - **Learner action**: validate the actor, mission, step and revision; never trust role names supplied by a browser.
 - **Learning evidence**: reference educational artifacts without leaking answers into Orgo or exposing peer records.
 
-For conceptual shapes and non-implemented endpoint examples, see [Integration Contracts](Integration-Contracts). For runtime ordering, see [Mission Lifecycle](Mission-Lifecycle).
+For conceptual shapes and non-implemented endpoint examples, see [Integration Contracts](Integration-Contracts.md). For runtime ordering, see [Mission Lifecycle](Mission-Lifecycle.md).
 
 ## Related source material
 

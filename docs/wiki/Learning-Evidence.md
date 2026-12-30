@@ -31,4 +31,4 @@ Do not place answers, diagnostic data or student dossiers inside arbitrary Orgo 
 
 Kontexte's bakery skeleton currently points to `qc-pri-ma-006` (addition), while the desired Ekole Grade 3 multiplication pilot is `qc-pri-ma-008`. These IDs must not be remapped silently. A new, reviewable, versioned scenario variant should preserve the original attribution and carry an approved mapping.
 
-See [Village Bakery Walkthrough](Village-Bakery-Walkthrough) and [Roadmap](Roadmap).
+See [Village Bakery Walkthrough](Village-Bakery-Walkthrough.md) and [Roadmap](Roadmap.md).

@@ -50,4 +50,4 @@ Before approving a scenario, ask:
 - What happens if a child is quiet, absent, disconnected, or uses a different communication mode?
 - Does the teacher get evidence of understanding rather than merely activity counts?
 
-See [Roles and Social Interactions](Roles-and-Social-Interactions), [Accessibility and Inclusion](Accessibility-and-Inclusion), and [Village Bakery Walkthrough](Village-Bakery-Walkthrough).
+See [Roles and Social Interactions](Roles-and-Social-Interactions.md), [Accessibility and Inclusion](Accessibility-and-Inclusion.md), and [Village Bakery Walkthrough](Village-Bakery-Walkthrough.md).

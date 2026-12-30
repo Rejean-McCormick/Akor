@@ -1,6 +1,8 @@
 # Akor — Learning in Concert
 
-**Code snapshot status (October 27, 2026):** P2 synthetic review intents and P3 untrusted authority requests exist in source, but neither grants runtime admission or starts a classroom mission. See [Source-verified code status — October 27, 2026](Code-Status-2026-10-27) for source evidence and limitations.
+**Current scope.** Akor provides local pedagogical review and synthetic planning. Start with [Getting Started](Getting-Started.md), then see the [30 December local validation](Local-Validation.md) for the 43 tests, the review-only Tandem check and the offline Koali entry.
+
+**Code snapshot status (October 27, 2026):** P2 synthetic review intents and P3 untrusted authority requests exist in source, but neither grants runtime admission or starts a classroom mission. See [Source-verified code status — October 27, 2026](Code-Status-2026-10-27.md) for source evidence and limitations.
 
 
 > **Akor brings children into accord through shared missions: different roles, meaningful interactions, a common purpose.**
@@ -19,16 +21,16 @@ That is Akor's product ambition: **participation through interaction**. The tech
 
 | You want to… | Read |
 | --- | --- |
-| Understand the name and educational promise | [Vision and Name](Vision-and-Name) |
-| See the full system and what each repository owns | [Architecture and Ownership](Architecture-and-Ownership) |
-| Design meaningful cooperation instead of parallel solo tasks | [Collaborative Learning Principles](Collaborative-Learning-Principles) |
-| Understand roles, exchanges, and joint decisions | [Roles and Social Interactions](Roles-and-Social-Interactions) |
-| Walk through a classroom mission | [Village Bakery Walkthrough](Village-Bakery-Walkthrough) |
-| Design learner- and teacher-facing experiences | [Learner Experience](Learner-Experience) · [Teacher Experience](Teacher-Experience) |
-| Review access, safety, privacy, fairness, and accommodations | [Privacy and Safety](Privacy-and-Safety) · [Accessibility and Inclusion](Accessibility-and-Inclusion) |
-| Integrate without duplicating Orgo | [Integration Contracts](Integration-Contracts) · [Mission Lifecycle](Mission-Lifecycle) |
-| See what is real today and what is proposed | [Project Status](Project-Status) · [Roadmap](Roadmap) |
-| Qualify the first classroom-ready implementation | [Testing and Acceptance](Testing-and-Acceptance) |
+| Understand the name and educational promise | [Vision and Name](Vision-and-Name.md) |
+| See the full system and what each repository owns | [Architecture and Ownership](Architecture-and-Ownership.md) |
+| Design meaningful cooperation instead of parallel solo tasks | [Collaborative Learning Principles](Collaborative-Learning-Principles.md) |
+| Understand roles, exchanges, and joint decisions | [Roles and Social Interactions](Roles-and-Social-Interactions.md) |
+| Walk through a classroom mission | [Village Bakery Walkthrough](Village-Bakery-Walkthrough.md) |
+| Design learner- and teacher-facing experiences | [Learner Experience](Learner-Experience.md) · [Teacher Experience](Teacher-Experience.md) |
+| Review access, safety, privacy, fairness, and accommodations | [Privacy and Safety](Privacy-and-Safety.md) · [Accessibility and Inclusion](Accessibility-and-Inclusion.md) |
+| Integrate without duplicating Orgo | [Integration Contracts](Integration-Contracts.md) · [Mission Lifecycle](Mission-Lifecycle.md) |
+| See what is real today and what is proposed | [Project Status](Project-Status.md) · [Roadmap](Roadmap.md) |
+| Qualify the first classroom-ready implementation | [Testing and Acceptance](Testing-and-Acceptance.md) |
 
 ## The five-system relationship
 
@@ -59,9 +61,9 @@ This diagram describes **target responsibilities**, not a production deployment.
 
 ## Historical context (October 17, 2026)
 
-At that checkpoint, Akor was **named and documented, but not implemented as a standalone production product**. The separate source repository and its P2/P3 synthetic capabilities are described in the [October 27 code status](Code-Status-2026-10-27). The existing `Ekole_Pont_Missions_v4_1` prototype qualifies real Kontexte/kompose inputs and validates a synthetic Orgo preparation fixture **without writing to Orgo**. No authenticated multi-child experience has been delivered by this bridge. The bakery scenario remains a synthetic draft needing pedagogical review.
+At that checkpoint, Akor was **named and documented, but not implemented as a standalone production product**. The separate source repository and its P2/P3 synthetic capabilities are described in the [October 27 code status](Code-Status-2026-10-27.md). The existing `Ekole_Pont_Missions_v4_1` prototype qualifies real Kontexte/kompose inputs and validates a synthetic Orgo preparation fixture **without writing to Orgo**. No authenticated multi-child experience has been delivered by this bridge. The bakery scenario remains a synthetic draft needing pedagogical review.
 
-See [Project Status](Project-Status) for a strictly separated *implemented / demonstrated / proposed* inventory.
+See [Project Status](Project-Status.md) for a strictly separated *implemented / demonstrated / proposed* inventory.
 
 ---
 

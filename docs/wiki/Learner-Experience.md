@@ -55,4 +55,4 @@ A **solo mode** can preserve role narrative and the same Orgo runtime, but witho
 
 If Orgo is unreachable, the learner should receive an understandable message such as “This mission is temporarily unavailable. You can return to your lesson.” Do not mark contributions complete locally and silently synchronize later unless there is a separately designed, authorized offline protocol.
 
-See [Teacher Experience](Teacher-Experience) and [Accessibility and Inclusion](Accessibility-and-Inclusion).
+See [Teacher Experience](Teacher-Experience.md) and [Accessibility and Inclusion](Accessibility-and-Inclusion.md).

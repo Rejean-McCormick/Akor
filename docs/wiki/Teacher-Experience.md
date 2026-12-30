@@ -29,4 +29,4 @@ Ekole v4 provides a protected teacher workspace and B1–B8 review assets. The `
 
 Akor should integrate with the newer Ekole teacher surface without overwriting its unrelated image editor, Kristal/Spek publication workflow, or local content policies.
 
-See [Learning Evidence](Learning-Evidence), [Mission Lifecycle](Mission-Lifecycle) and [Project Status](Project-Status).
+See [Learning Evidence](Learning-Evidence.md), [Mission Lifecycle](Mission-Lifecycle.md) and [Project Status](Project-Status.md).

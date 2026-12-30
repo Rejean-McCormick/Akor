@@ -10,10 +10,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from akor.preflight import build, locate, review_html, save
+from akor.preflight import NAMES, SOURCE_MARKERS, build, locate, review_html, save, source_parent
 
-SIBLINGS = Path(os.environ.get("AKOR_TEST_SIBLINGS", str(ROOT.parent)))
-NAMES = ("ekole", "ekole-quebec", "Kontexte", "kompose", "Orgo", "Orgo_Worlds")
+SIBLINGS = Path(os.environ.get("AKOR_TEST_SIBLINGS", str(source_parent(ROOT))))
 
 
 def sources_available() -> bool:
@@ -63,6 +62,22 @@ class BasicTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 build(parent, out)
             self.assertFalse(out.exists())
+
+    def test_sources_in_flat_and_split_workspaces(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            flat = root / "flat"
+            ekole = root / "workspace" / "Ekole"
+            akor = ekole / "Akor" / "Akor"
+            self.assertEqual(source_parent(flat / "Akor"), flat)
+            self.assertEqual(source_parent(akor), ekole)
+            for name, marker in SOURCE_MARKERS.items():
+                group = ekole.parent / "Orgo" if name in ("Orgo", "Orgo_Worlds") else ekole
+                for parent, checkout in ((flat, flat / name), (ekole, group / name)):
+                    source = checkout / marker
+                    source.parent.mkdir(parents=True)
+                    source.touch()
+                    self.assertEqual(locate(parent, name), checkout)
 
     def test_no_mutating_injector_invocation_in_preflight(self):
         script = (ROOT / "src/akor/preflight.py").read_text(encoding="utf-8")

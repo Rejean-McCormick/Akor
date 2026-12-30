@@ -38,4 +38,4 @@ This is the **proposed Akor integration lifecycle**. Orgo owns actual operationa
 | `mission_closed` | Orgo reports closure |
 | `learning_evidence_recorded` | Ekole records separate educational evidence |
 
-**These labels are documentation placeholders.** Before implementation, map each one to actual reviewed Orgo routes, schemas, permissions and revision/idempotency semantics. See [Integration Contracts](Integration-Contracts).
+**These labels are documentation placeholders.** Before implementation, map each one to actual reviewed Orgo routes, schemas, permissions and revision/idempotency semantics. See [Integration Contracts](Integration-Contracts.md).

@@ -1,12 +1,13 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+set "AKOR_PYTHON=python"
 where py >nul 2>nul
 if not errorlevel 1 (
-  py -3 run_akor.py --root "%~dp0.." --out "%~dp0output"
-) else (
-  python run_akor.py --root "%~dp0.." --out "%~dp0output"
+  py -3 --version >nul 2>nul
+  if not errorlevel 1 set "AKOR_PYTHON=py -3"
 )
+%AKOR_PYTHON% -X utf8 -B run_akor.py
 if errorlevel 1 (
   echo.
   echo Akor preflight could not complete. Check the six sister repositories and Node.js.

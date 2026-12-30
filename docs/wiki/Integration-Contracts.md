@@ -12,7 +12,7 @@
 | Orgo_Worlds | World/WorldRelease docs | Versioned release context and memberships |
 | Ekole | v3/v4 publication separation | Course content/teacher access/learning evidence boundary |
 
-**Source snapshot:** six archives dated October 17, 2026, as listed in [Project Status](Project-Status).
+**Source snapshot:** six archives dated October 17, 2026, as listed in [Project Status](Project-Status.md).
 
 kompose's preview schema explicitly requires `preview_only=true`, `dispatch_allowed=false`, `canonical_runtime="orgo"`, and marks joins as `orgo_not_implemented`. A preview must not be silently reinterpreted as an authorization to start a session.
 
@@ -75,4 +75,4 @@ Return a clear outcome for unauthorized, stale state, unavailable partner, pause
 
 Orgo's existing injector defaults to **dry-run** and supports `validate` / `plan`. `--apply` is mutating and requires an explicitly authorized, isolated test environment. It does not accept arbitrary HTTP routes or raw SQL. Current bakery fixtures validate a **preparation case and task**, not a complete collaborative classroom workflow.
 
-See [Architecture and Ownership](Architecture-and-Ownership), [Information Sharing and Joins](Information-Sharing-and-Joins), and [Testing and Acceptance](Testing-and-Acceptance).
+See [Architecture and Ownership](Architecture-and-Ownership.md), [Information Sharing and Joins](Information-Sharing-and-Joins.md), and [Testing and Acceptance](Testing-and-Acceptance.md).

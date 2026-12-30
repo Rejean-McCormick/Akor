@@ -73,6 +73,8 @@ The existing `Ekole_Pont_Missions_v4_1` precursor is a **read-only prequalificat
 
 This repository now includes a working read-only preflight CLI, unit tests, source-boundary checks, a Windows launcher, and an English wiki. Live service interfaces, classroom authentication, mission lifecycle integration, and end-to-end collaborative tests have **not** been implemented or qualified.
 
+The teacher review of a compiled education plan checks role workload, course references and private clues. Its `akor.education-review/1` output carries `review_only: true` and `runtime_authority: false`. The [30 December local validation](docs/wiki/Local-Validation.md) covers the review workflow and its offline entry in Koali.
+
 ## Tandem Education — implemented synthetic stages P2 and P3 (2026-10-27)
 
 Beyond the P1 read-only handoff below, the repository contains two **local, non-authoritative** stages:
@@ -92,7 +94,7 @@ These modules are implemented in source; this document does **not** claim that c
 
 ## Getting started
 
-Run Akor in **non-mutating review mode**, with the six repositories as siblings and Python 3.10+ and Node.js 18+ installed:
+Run Akor in **non-mutating review mode** with Python 3.10+ and Node.js 18+. It recognizes both the flat sibling bundle below and the split workspace with Akor under `Ekole/Akor/Akor` and the Orgo repositories under `Orgo/`.
 
 ```text
 Ekole/
@@ -108,13 +110,16 @@ Ekole/
 On Windows, double-click `LANCER_REVUE_AKOR.bat`. From a terminal:
 
 ```bash
-python run_akor.py --root /path/to/Ekole --out /path/to/Ekole/akor/output
+python run_akor.py
+python -X utf8 -B run_akor.py --verify-tandem
 python -m unittest discover -s tests -v
 ```
 
 A successful preflight produces `output/REVUE_ENSEIGNANT.html`, `output/RAPPORT.md`, and non-published JSON review artifacts. It intentionally reports **blockers** to live mission delivery, including the existing source-mapping mismatch between `qc-pri-ma-006` and `qc-pri-ma-008`. It does not create Orgo tasks, publish a child-facing mission, or use real student records.
 
-For the full guide, read [Development and local usage](docs/DEVELOPMENT.md), [Project status](docs/STATUS.md), and the [Akor wiki](docs/wiki/Home.md).
+`--verify-tandem` returns the owner P2 synthetic review verdict as JSON. It checks the pinned Akor, Orgo_Worlds and Orgo fixtures using temporary storage. `PASS_REVIEW_ONLY` covers the review plan and its scope. Pass `--root`, `--orgo` or `--orgo-worlds` to select explicit partner paths.
+
+For the full guide, read [Development and local usage](docs/DEVELOPMENT.md), [Project status](docs/STATUS.md), and the [Akor wiki source](docs/wiki/Home.md).
 
 ## Guiding principle
 

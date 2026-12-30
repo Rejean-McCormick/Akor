@@ -78,4 +78,4 @@ The educational value is **explanation plus reconciliation**, not the mere fact 
 - Evidence stored in Ekole without treating completion as mastery.
 - Cross-browser tests for solo and multi-child sessions, disconnections, absent partners and privacy.
 
-See [Testing and Acceptance](Testing-and-Acceptance) and [Project Status](Project-Status).
+See [Testing and Acceptance](Testing-and-Acceptance.md) and [Project Status](Project-Status.md).

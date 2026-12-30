@@ -11,6 +11,10 @@
 
 **Provenance :** `SmartDump_20261120_221507.zip` → `Akor_Code_snapshot.zip` (20 novembre 2026). Cette capture ne prouve ni la présence actuelle du dossier Windows, ni un déploiement, ni une qualification.
 
+## Checkout actuel
+
+Commencer par les [consignes du dépôt](../../AGENTS.md), le [démarrage et les tests](../DEVELOPMENT.md), le [statut d’implémentation](../STATUS.md) et la [validation locale](../wiki/Local-Validation.md). Les références qui suivent décrivent la capture historique.
+
 ## Ordre de lecture fondé sur les sources
 
 1. [`README.md`](../../README.md) — source propriétaire présente dans le snapshot.

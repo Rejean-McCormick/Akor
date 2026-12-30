@@ -13,13 +13,53 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-NAMES=('ekole','ekole-quebec','Kontexte','kompose','Orgo','Orgo_Worlds')
+SOURCE_MARKERS = {
+    'ekole': 'launcher.py',
+    'ekole-quebec': 'pack.json',
+    'Kontexte': 'data/missions/boulangerie.json',
+    'kompose': 'src/kompose/kontexte_preview.py',
+    'Orgo': 'tools/scenario-injector/cli.mjs',
+    'Orgo_Worlds': 'scripts/check-worlds.mjs',
+}
+NAMES = tuple(SOURCE_MARKERS)
+
+
+def source_parent(checkout: Path) -> Path:
+    parent = checkout.parent
+    return parent.parent if parent.name.casefold() == checkout.name.casefold() else parent
+
 
 def locate(parent: Path, name: str) -> Path:
-    for trial in (parent/name, parent/name/name, parent/name.capitalize() if name == "kompose" else parent/name):
-        if trial.is_dir():
-            return trial.resolve()
+    containers = [parent]
+    if name in {'Orgo', 'Orgo_Worlds'}:
+        containers.append(parent / 'Orgo')
+        if parent.name.casefold() == 'ekole':
+            containers.append(parent.parent / 'Orgo')
+    else:
+        containers.append(parent / 'Ekole')
+    aliases = (name, 'Kompose') if name == 'kompose' else (name,)
+    for container in containers:
+        for alias in aliases:
+            for trial in (container / alias, container / alias / alias):
+                if (trial / SOURCE_MARKERS[name]).is_file():
+                    return trial.resolve()
     raise FileNotFoundError(f'Dépôt absent : {name} sous {parent}')
+
+
+def verify_tandem(checkout: Path, parent: Path, overrides: dict[str, Path]) -> int:
+    """Run the owner P2 synthetic review without generating an Akor review directory."""
+    positions = {
+        name: overrides[name].resolve() if name in overrides else locate(parent, name)
+        for name in ('Orgo', 'Orgo_Worlds')
+    }
+    checker = checkout / 'tools/tandem_education_p21/cross_repo_check.py'
+    if not checker.is_file():
+        raise FileNotFoundError(f'Contrôle Tandem P2 absent : {checker}')
+    return subprocess.run([
+        sys.executable, '-X', 'utf8', '-B', str(checker),
+        '--akor', str(checkout), '--worlds', str(positions['Orgo_Worlds']),
+        '--orgo', str(positions['Orgo']),
+    ], check=False).returncode
 
 def read(path: Path) -> dict:
     return json.loads(path.read_text(encoding='utf-8-sig'))
@@ -133,13 +173,19 @@ def build(parent:Path, output:Path, *, overrides:dict[str,Path]|None=None) -> di
     return result
 
 def main():
+    checkout = Path(__file__).resolve().parents[2]
     parser=argparse.ArgumentParser(description='Ekole, Kontexte, kompose, Orgo, Worlds — pont read-only')
-    parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[3])
-    parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[2]/'output')
-    for name in NAMES:parser.add_argument('--'+name.lower().replace('_','-'),type=Path)
+    parser.add_argument('--root', type=Path, default=source_parent(checkout))
+    parser.add_argument('--out', type=Path, default=checkout / 'output')
+    parser.add_argument('--verify-tandem', action='store_true', help='Vérifie la chaîne synthétique Tandem P2.')
+    for name in NAMES:
+        parser.add_argument('--' + name.lower().replace('_', '-'), dest=name, type=Path)
     args=parser.parse_args()
+    overrides = {name: getattr(args, name) for name in NAMES if getattr(args, name) is not None}
     try:
-        value=build(args.root.resolve(),args.out.resolve(),overrides={name:getattr(args,name.lower().replace('_','_').replace('-','_')) for name in NAMES if getattr(args,name.lower().replace('_','_').replace('-','_')) is not None})
+        if args.verify_tandem:
+            return verify_tandem(checkout, args.root.resolve(), overrides)
+        value=build(args.root.resolve(),args.out.resolve(),overrides=overrides)
         print('REVUE ENSEIGNANT:',args.out/'REVUE_ENSEIGNANT.html')
         for name,c in value['checks'].items(): print('OK' if c['ok'] else 'À RÉSOUDRE',name)
         print('Aucune API Orgo appelée et aucun fichier de source modifié.')

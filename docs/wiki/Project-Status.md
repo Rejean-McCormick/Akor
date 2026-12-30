@@ -1,8 +1,10 @@
 # Project Status
 
+For the current review tooling and its limits, see the [implementation status](../STATUS.md) and [30 December local validation](Local-Validation.md).
+
 ## October 27, 2026 — source-verified update
 
-The older sections below are retained for context; read the current code-backed checkpoint: [Source-verified code status — October 27, 2026](Code-Status-2026-10-27).
+The older sections below are retained for context; read the current code-backed checkpoint: [Source-verified code status — October 27, 2026](Code-Status-2026-10-27.md).
 
 **P2 synthetic review intents and P3 untrusted authority requests exist in source, but neither grants runtime admission or starts a classroom mission.**
 
@@ -56,4 +58,4 @@ The prequalification artifact is `Ekole_Pont_Missions_prequalification_v4_1.zip`
 
 Previous Ekole Playwright tests passed on Windows, but they covered **the then-current Ekole portal, pilots and teacher editor**, not Akor collaboration. Do not cite them as evidence that a live Akor mission works. Likewise, Orgo injector planning does not certify student fragment authorization.
 
-See [Roadmap](Roadmap), [Testing and Acceptance](Testing-and-Acceptance) and [Open Decisions](Open-Decisions).
+See [Roadmap](Roadmap.md), [Testing and Acceptance](Testing-and-Acceptance.md) and [Open Decisions](Open-Decisions.md).
